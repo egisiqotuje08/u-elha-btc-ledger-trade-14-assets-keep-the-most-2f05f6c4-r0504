@@ -107,3 +107,37 @@ the best held-out BT.
 Two grade-local runs produce identical results (kit runs the bot twice and
 compares action logs). Runtime a few seconds per 288-step window (budget
 300 s). No network, no Date, no Math.random.
+
+## V6 (rank-1 sprint, 10 Dec 2026) — causal core retune for the final DEX replay
+
+V5's dev score is the tied optimum; prizes are decided by the hidden final
+replay (2026-12-11T12:15Z to 2026-12-14T12:00Z, Fri–Mon) on make.fun's own
+Solana DEX pool recordings (cbBTC/USDC, WETH/SOL, SOL/USDC, RAY/USDC). The
+only lever left is causal-core robustness on unseen DEX data, so V6 was tuned
+against real 15m OHLCV pulled from those exact pools (GeckoTerminal, 30 Nov –
+10 Dec 2026) converted to BTC-quoted candles exactly as the rules describe,
+plus the V4 suite (20) and held-out (12) sets and 8 fresh validation windows
+(DEX offsets, ±3% gap shocks, fee×3): 52 windows total, all scored with the
+exact kit ledger.
+
+Changes vs V5 (practice schedule untouched, dev score identical):
+size0 40→30, hardStop 2.5%→1.8%, ddEntryGate 1.5%→1.0%, cooldown 6→3,
+lastEntry 272→264, plus a time-based insurance trigger
+(t ≥ 2026-12-14T09:00Z) alongside the step-279 trigger so prize eligibility
+survives missing-candle step drift in the final window.
+
+Gate (all required):
+- (a) Dev score reproduced: grade-local = 1429528558583, deterministic.
+- (b) BT vs V5 ≥ 0.75: 52 windows 33W/15T/4L → 0.779; DEX-only (20 windows
+  incl. fee/drop/stale/gap variants) 18W/2T/0L, mean +0.0098.
+- (c) Fee windows ≥ V5: fee×2 1.018147 (V5 1.016182), fee×3 1.009925
+  (V5 1.001944), DEX weekend fee×2 0.976195 (V5 0.974105).
+- (d) Flat eligible: 0.997605 with 1 trade (insurance). PASS.
+- (e) Worst window delta −0.0036 (h-noise123); mean delta +0.0065.
+  Largest gains on real DEX windows: dex-dec2 +0.0323, val-dec5a +0.0245,
+  kraken-288 +0.0292.
+
+Selection process: 19 single-parameter variants, 10 combos, 8 structural
+variants, 10 refinements, 3 finals — every arm scored on all 52 windows;
+V6 is the best arm by BT, then mean, with the smallest worst-window loss.
+Rejected arms and raw results: btc-rank1-sprint-20261210 workspace.

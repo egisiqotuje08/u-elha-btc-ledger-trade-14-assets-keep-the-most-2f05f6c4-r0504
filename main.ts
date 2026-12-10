@@ -168,10 +168,10 @@ const hiPrior = (h: number[], L: number): number | null => (h.length > L ? Math.
 const P = {
   minHist: 96, boN: 64, mom16Min: 0.016, mom32Min: 0.010, mom16Strong: 0.02,
   smaExit: 48, smaConfirm: 2, trail: 0.04, trailArm: 0.01, trailTight: 0.025, tightArm: 0.06,
-  hardStop: 0.025, shock4: 0.035, timeStop: 28, timeProfit: 0.004,
-  size0: 40, sizeMid: 50, sizeStrong: 100, sizeWeak: 50, add1Pnl: 0.003, add2Pnl: 0.008,
-  breadthMin: 2, pbMom64: 0.03, cooldown: 6, cooldownLoss: 16,
-  lastEntry: 272, ddEntryGate: 0.015, ddHard: 0.023, rank1Tol: 0.002,
+  hardStop: 0.018, shock4: 0.035, timeStop: 28, timeProfit: 0.004,
+  size0: 30, sizeMid: 50, sizeStrong: 100, sizeWeak: 50, add1Pnl: 0.003, add2Pnl: 0.008,
+  breadthMin: 2, pbMom64: 0.03, cooldown: 3, cooldownLoss: 16,
+  lastEntry: 264, ddEntryGate: 0.010, ddHard: 0.023, rank1Tol: 0.002,
   volRef: 0.004, bleedMom32: 0.002,
 };
 
@@ -212,7 +212,7 @@ class Bot {
     // cannot leave the entry prize-ineligible at score 1.0. Flat-market cost
     // is 0.12% of equity (0.06% buy fee + 0.06% liquidation fee).
     if (!this.insuranceDone && m.tradesFilled() === 0
-      && step >= 279 && step <= 285 && m.qty.get(a)! === 0n) {
+      && ((step >= 279 && step <= 285) || t >= Date.parse("2026-12-14T09:00:00Z")) && m.qty.get(a)! === 0n) {
       let best: string = UNIVERSE[0], bestMom = -Infinity;
       for (const x of UNIVERSE) {
         const mm = ret(m.snap?.get(x) ?? [], 16) ?? -Infinity;
